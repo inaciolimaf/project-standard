@@ -90,7 +90,8 @@ What it does, in order:
    it touched, keeping only files under `[tool.mutation].paths`. mutmut names them
    `<module>.x_<function>__mutmut_N` and `<module>.xǁ<Class>ǁ<method>__mutmut_N`.
 3. Deletes `mutants/`, narrows mutmut's `only_mutate` to those files, adds `-m <selection>` and runs
-   `_run(globs, max_children=os.cpu_count())`.
+   `_run(globs, max_children=_workers())` (half the cores, at most 4: see SKILL.md, "A mutant can
+   eat the machine"). The tests run with the 2 GiB address-space ceiling of `tests/conftest.py`.
 4. Reads the results from `mutants/*.meta`, scores each tier, prints Markdown (and appends it to
    `$GITHUB_STEP_SUMMARY`), and exits 1 when a tier is below its minimum.
 
@@ -134,7 +135,7 @@ mutation-all: ## Every file in [tool.mutation].paths, each survivor's diff in mu
 ```
 
 `--all` mutates every file `[tool.mutation].paths` matches. The 40-minute ceiling is for this full run
-on a developer machine (8–16 cores, `max_children=os.cpu_count()`); past it, narrow the paths or make
+on a developer machine (8–16 cores, at most 4 workers); past it, narrow the paths or make
 the tests faster. Add `mutants/` and the survivors file to `.gitignore`.
 
 ## Where the time goes

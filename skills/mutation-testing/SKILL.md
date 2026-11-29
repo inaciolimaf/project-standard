@@ -83,8 +83,17 @@ produces absurd tests. The reference used by Stryker is 80 "good", 60 "low".
 
 - **Mutating everything every time.** The card games had 25k mutants (one hour). Diff mode: a few
   dozen to a few hundred mutants, 25–120 s.
-- **Idle CPU.** Pass `max_children=os.cpu_count()`. A script reading results one `mutmut show` per
-  mutant is serial and slow: read `mutants/*.meta` in-process instead (the tool does).
+- **A mutant can eat the machine.** A mutant that breaks a bound (a graph search without its
+  `visited` check, a `while` whose step became `+= 0`) grows memory without end; the per-test timeout
+  limits time, not memory. In Forja (2026-11-29) mutmut with `max_children=os.cpu_count()` (12) and
+  no ceiling took 10 GB and systemd-oomd killed the whole desktop session, twice. Every test process
+  caps its own address space at 2 GiB (`resource.setrlimit(RLIMIT_AS)` at the top of
+  `tests/conftest.py`; mutmut's workers are forks and inherit it), and workers are
+  `min(4, os.cpu_count() // 2)`. A run under `systemd-run --user --scope -p MemoryMax=4G` proves it:
+  the unbounded mutant ends as a timeout or `MemoryError`, not an OOM kill.
+- **Idle CPU, within the memory budget.** Use the workers above, not fewer. A script reading results
+  one `mutmut show` per mutant is serial and slow: read `mutants/*.meta` in-process instead (the
+  tool does).
 - **Stale `mutants/`.** mutmut treats a file it copied unmutated on an earlier run as "unmodified"
   and skips it when it comes into scope. The tool deletes `mutants/` before each run.
 - **`only_mutate` has no CLI flag**, and `[tool.mutmut]` in `pyproject.toml` wins over `setup.cfg`.

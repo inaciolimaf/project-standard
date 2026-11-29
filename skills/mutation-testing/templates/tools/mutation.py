@@ -98,7 +98,7 @@ def run_mutmut(files: list[Path], globs: list[str], marker_args: list[str]) -> N
     configuration.config().pytest_add_cli_args_test_selection += marker_args
     said = _listen_to(main_module)
     try:
-        main_module._run(globs, max_children=os.cpu_count())
+        main_module._run(globs, max_children=_workers())
     except SystemExit:
         # mutmut also exits when no selected test runs any mutated function; then every mutant stays
         # "not checked" and collect() counts it as "no tests". Any other exit (a test failing inside
@@ -117,6 +117,11 @@ class Tier:
 
 
 NO_TEST_RUNS_IT = "Stopping early, because we could not find any test case"
+
+
+def _workers() -> int:
+    """Half the cores, at most 4: each worker may grow to the test process's 2 GiB ceiling (SKILL.md)."""
+    return max(1, min(4, (os.cpu_count() or 2) // 2))
 
 
 def _listen_to(module: object) -> list[str]:
