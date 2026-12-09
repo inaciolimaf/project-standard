@@ -52,6 +52,8 @@ mark, not marketing). The identity spec says which, and why.
 
 ## Mechanics
 
+- Facts on one line are joined as the language writes them: a comma, a colon, "e", "por", parentheses
+  ("FCC, 2019", "Comprar por 40", "Revisados agora (3)"). Not a middle dot as the default separator.
 - Curly quotes and a true ellipsis; a non-breaking space between a number and its unit.
 - Sentences end with a full stop; list items and labels do not.
 - Messages are whole sentences with variables, built with the plural rules of the language, never

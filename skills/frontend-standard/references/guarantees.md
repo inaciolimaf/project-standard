@@ -25,6 +25,8 @@
 | No box sized by `100vw`; `overflow-x: clip` on `html` and `body`, `hidden` nowhere | same test | yes |
 | No side stripe on a rounded box | same test, over class strings | yes |
 | Text fields at 16 px on the phone | same test, over the shared `Input` | yes |
+| No label in tracked capitals; stamps and seals listed with a reason | same test, over the CSS rules and class strings | yes |
+| No middle dot as a separator; data formats listed with a reason | same test, over the source | yes |
 | Every control has its eight states, every data region its four | review on the running app (`review.md`) | no machine check |
 | Bundle under budget | CI script over `dist/` (`make orcamento`) | yes |
 | Focus moves on navigation | flow test | yes |

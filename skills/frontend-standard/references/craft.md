@@ -108,6 +108,9 @@ shipping the defaults.
   **test**
 - The forbidden properties apply to transitions as well as to keyframes: a progress bar grows by
   `scaleX` from `origin-left`, not by `width`. **test**
+- A panel that changes width (a sidebar that collapses) changes it at once and animates its contents in
+  by opacity and a short slide. Set the state only after the first click, so the first load stays still,
+  and use two keyframes with the same motion, one per direction, so each click restarts it.
 - Every transition of `transform` has a reduced-motion path (`motion-reduce:transition-none`); a colour
   fade may stay.
 - No bounce or overshoot on a state change; arrivals ease out, exits take 60 to 75% of the entry time.

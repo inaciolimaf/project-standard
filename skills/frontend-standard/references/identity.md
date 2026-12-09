@@ -98,8 +98,11 @@ material, and where it appears. Without that line, it goes.
 | A celebratory toast for an effect already on screen | silent success; the result is the feedback (`copy.md`) |
 | Invented numbers, testimonials or logos | the real figure, or nothing |
 
-Crivo keeps some of these on purpose and records them as gaps until its identity spec says why
-(`gaps.md`).
+Crivo had the first two everywhere (about 20 tracked-caps labels and 35 dotted meta lines) as part of
+its printed form. Shown side by side on a before-and-after page, the user judged the plain version better
+(spec 31): labels went to the text face in sentence case, facts are joined by a comma, a colon or
+parentheses, and only the stamps and seals kept their capitals, listed with a reason in the guard test.
+A stamp, a seal or a wordmark is an object with capitals of its own, not a label.
 
 **No Inter in a new project.** The same goes for the other faces those guides name as worn out: Roboto,
 Arial, Poppins, Montserrat, Space Grotesk, Playfair Display and DM Serif Display. Crivo keeps Fraunces +

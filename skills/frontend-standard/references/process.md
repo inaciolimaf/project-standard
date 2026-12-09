@@ -52,6 +52,9 @@ Reversals outside the specs tell the same story: the booklet header of spec 19 w
 
 - Screenshots or the running app, at 390 px and at desktop width, light and dark.
 - For a choice between directions: two working versions of the same screen, not descriptions.
+- For a pass of many small fixes: one page of live before-and-after pairs (the control, the bar, the
+  scroll, each with a button to drive it), plus a table of the changes nothing shows. Crivo's user judged
+  the craft floor this way and asked for the next step from it (spec 31).
 - A count of what changes, so they can tell a pilot from a rewrite.
 
 ## Working with agents
