@@ -35,6 +35,11 @@
 ## Screen tests
 
 - Query priority follows Testing Library: role, label, text, and test ids only when nothing else fits.
+- `getByLabel` matches a substring in Playwright and Testing Library alike: an `aria-label` that repeats
+  another field's label ("Pesquisar por cargo ou empresa" beside a field "Empresa") breaks the locator of
+  that field. Name a control by its own action, or match with `exact: true`.
+- A guard that scans source for class maps or attributes reads the source without its comments: a comment
+  that quotes a rule (`craft.md: "native select…"`) matches a regex like `md:\s*"`.
 - Testing Library turns a no-break space in the page into a plain one before matching, so text with a
   number and its unit ("2.5 s") is matched by a regex with `\s`, never `\u00a0`.
 - A source scan of JSX attributes runs to the next `<`, never the next `>`: an arrow function in a handler

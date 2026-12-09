@@ -52,3 +52,5 @@ design tool or a native app enters.
 | Effect restarts every render | a callback in the dependency array | callbacks enter effects through a `ref` | spec 06 §3 |
 | `Invariant failed` only in production | `useParams({ from })` to a route that is not active | `Route.useParams()`, enforced by lint | spec 06 §2 |
 | A lint rule silently stops applying | in flat config the last matching `no-restricted-imports` wins | one composed rule per file group | `web/eslint.config.js` |
+| A text colour vanishes next to a new type token | `tailwind-merge` reads an unknown `text-<name>` as a colour, so `cn("text-ink", "text-field")` drops one | register every type token in `extendTailwindMerge({ extend: { theme: { text: [...] } } })` | ResumeAI SPEC-06 |
+| A hover or an animation does nothing, with no error | Tailwind v4 ignores a class it cannot build: a palette step after the palette became roles (`text-primary-300`), an `animate-*` or a keyframe name that no longer exists | in an audit, grep the classes against the tokens; a dead class is a P3 bug, not dead code | ResumeAI SPEC-06 |

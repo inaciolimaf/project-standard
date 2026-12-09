@@ -77,7 +77,8 @@ Loading, empty, error and full. A screen that only draws the full state has draw
 - One radius per nesting level; an inner radius is the outer one minus the padding between them.
 - A shadow has an offset and a blur; a zero-offset coloured glow is decoration.
 - A layer scale of z-index tokens (base, raised, dropdown, sticky, modal, toast, tooltip), not numbers per
-  component. Two `position: sticky; top: 0` in the same scroll is a bug: the second offsets by the first.
+  component. A menu or tooltip portalled to `body` from inside a dialog needs its layer above the modal's,
+  or it opens under the overlay. **test** Two `position: sticky; top: 0` in the same scroll is a bug: the second offsets by the first.
 - In the dark theme, elevation is lightness: a raised surface is lighter than its ground, and drop shadows
   mostly go away. A saturated accent loses some chroma and gains some lightness, or it glares.
 
@@ -90,7 +91,9 @@ Loading, empty, error and full. A screen that only draws the full state has draw
 - Grid tracks at `minmax(0, 1fr)`; a flex child that must shrink takes `min-width: 0`, an icon
   `flex-shrink: 0` (`tokens-and-css.md`).
 - An overlay escapes its container: a dropdown inside an `overflow: hidden` or `auto` ancestor gets
-  clipped. Portal it, or use `<dialog>`, the popover API or `position: fixed`.
+  clipped. Portal it, or use `<dialog>`, the popover API or `position: fixed`. A fixed menu follows its
+  trigger on scroll and resize instead of closing: the click that opens it often scrolls the trigger into
+  view, and a menu that closes on scroll closes on that same click (ResumeAI's Kanban menu).
 - A modal is the last answer, after inline editing and disclosure.
 - No coloured bar down one side of a rounded box: a full border, a tint or a leading icon says the same.
   A rule on the margin of an unrounded block (Crivo's corrector line) is a different object. **test**
