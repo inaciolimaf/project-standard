@@ -74,6 +74,33 @@ cards in a grid, four KPI tiles on top, a purple gradient, an icon list as an ad
 on every row, small grey text everywhere, a dark theme that is the light one inverted, an entrance
 animation on everything.
 
+**The tells.** Each of these reads as generated at a glance. A tell is refused by default. An identity
+may keep one only on purpose: its identity spec names the tell, says what it means in the product's
+material, and where it appears. Without that line, it goes.
+
+| Tell | Instead |
+|---|---|
+| A small label in tracked capitals above a heading or as a table head, tag or nav link (the "eyebrow") | open with the heading itself; labels in the text face a step smaller, sentence case, untracked |
+| Metadata joined by middle dots (`A · B · C`) as the default separator | a line break, columns, a hairline; one dot in a byline is fine |
+| An arrow glued to a link or button label (`Ver mais →`); a decorative status dot before a label | a verb as the label; a dot only when it shows a live state |
+| One word of a heading set apart by colour, weight, italic or a highlight | the whole heading one way; stress from a line break or a second line |
+| Gradient text; a purple-to-blue or cyan-on-dark gradient anywhere | solid ink; weight or size for emphasis |
+| Glass and blur as decoration; glowing halos; mesh blobs behind text | a solid surface; depth from lightness and offset shadows. Blur is fine where it has a job (a sticky bar over scrolling content) |
+| A coloured bar down one side of a rounded box | a full border, a tint or a leading icon (`craft.md`) |
+| An icon inside a coloured circle or rounded tile above every heading | the icon inline with its text, or none |
+| A card inside a card; one container recipe on everything | one containment layer; the surface ladder (`craft.md`) |
+| Hero-metric template: a big number, a small label, supporting stats in tiles | the figure where it does work, with what it means beside it |
+| Section numbers (`01`, `02`) that carry no sequence | nothing; a real `<ol>` when the order matters |
+| Monospace as a "technical" costume on labels | mono only for code, keys and measurements |
+| An emoji or a Unicode glyph standing in for an icon | the project's own icon set |
+| A framework's default palette (Tailwind indigo-500, slate-900) as the brand | a palette mixed for the product, in OKLCH |
+| A modal for a task that needs neither interruption nor protected focus | inline editing or disclosure |
+| A celebratory toast for an effect already on screen | silent success; the result is the feedback (`copy.md`) |
+| Invented numbers, testimonials or logos | the real figure, or nothing |
+
+Crivo keeps some of these on purpose and records them as gaps until its identity spec says why
+(`gaps.md`).
+
 **No Inter in a new project.** The same goes for the other faces those guides name as worn out: Roboto,
 Arial, Poppins, Montserrat, Space Grotesk, Playfair Display and DM Serif Display. Crivo keeps Fraunces +
 Inter as its own decision, an exception that does not spread. A text face may be quiet, but it is chosen

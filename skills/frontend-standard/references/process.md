@@ -25,8 +25,10 @@ Reversals outside the specs tell the same story: the booklet header of spec 19 w
 3. **Identity spec** from `templates/identity-spec.md`: skeleton, meanings, budgets, what is forbidden,
    screen by screen table.
 4. **Primitives first.** Tokens, type, skeleton components, shared states.
-5. **One pilot screen**, the one that is opened most. The user judges it on the running app, in both
-   themes and on the phone. Nothing else moves until then.
+5. **One pilot screen**, the one that is opened most. It goes through the review of `review.md` first
+   (the craft floor, the six-axis critique, a reviewer in fresh context), so the user judges direction and
+   not loose details. Then the user judges it on the running app, in both themes and on the phone.
+   Nothing else moves until then.
 6. **Then area by area**, one commit each, with the user able to stop at any commit.
 7. **Lock it.** Turn what was approved into lint and tests (`guarantees.md`), and keep `docs/system/`
    as the description of what is actually on screen.
@@ -40,6 +42,8 @@ Reversals outside the specs tell the same story: the booklet header of spec 19 w
   won. Old specs are not rewritten.
 - **When the user prefers what was there, that is the answer.** Do not argue a scale or a layout from
   theory after they have seen it running.
+- **A tell the identity keeps is still a decision.** Removing a tracked-caps label or a dotted meta line
+  that the product uses everywhere is a visual change like any other: show it on the pilot first.
 - **Typefaces are the user's call.** Crivo's user rejected Newsreader and Plex and restored Fraunces +
   Inter. Show options on a real screen, and once chosen, never change them as part of another task. New
   projects do not use Inter (`identity.md`).

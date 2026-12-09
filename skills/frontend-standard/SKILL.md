@@ -1,6 +1,6 @@
 ---
 name: frontend-standard
-description: Inácio's frontend standard for React (Vite + TS + Tailwind v4 + TanStack) products: how to give a product its own visual identity and keep it, design tokens, typography, colour with fixed meanings, screen skeleton, motion, accessibility (WCAG 2.2 AA), performance budgets, CSS traps and the lint and tests that guarantee each rule. Use when creating or redesigning screens, defining or changing a visual identity, adding a new screen or component to a project that follows this standard, reviewing frontend quality, or when the user says "padrão de front", "aplica o padrão de front", "deixa com a cara do crivo", "melhora o visual". Works with project-standard, which owns the repository, CI and backend.
+description: Inácio's frontend standard for React (Vite + TS + Tailwind v4 + TanStack) products: how to give a product its own visual identity and keep it, design tokens, typography, colour with fixed meanings, screen skeleton, the craft floor every screen meets (control and data states, fields, type finish, hardening), the tells of generated UI, interface copy, motion, accessibility (WCAG 2.2 AA), performance budgets, CSS traps, how to critique and audit a screen, and the lint and tests that guarantee each rule. Use when creating or redesigning screens, critiquing, auditing or polishing a frontend, defining or changing a visual identity, adding a new screen or component to a project that follows this standard, reviewing frontend quality, or when the user says "padrão de front", "aplica o padrão de front", "deixa com a cara do crivo", "melhora o visual". Works with project-standard, which owns the repository, CI and backend.
 ---
 
 # Frontend standard
@@ -27,8 +27,13 @@ kept in both is changed in both.
 4. **Boldness has a budget.** One dominant element per screen, one solid main action, the alarm colour
    only for what needs action now. The rest stays quiet so these can speak.
 5. **The verdict comes from the running app.** Design decisions are judged by the user on the real
-   screen, on one pilot screen, before they spread. See `references/process.md`.
+   screen, on one pilot screen, before they spread. See `references/process.md`. Before the user sees
+   it, a reviewer in fresh context has already caught the defects (`references/review.md`).
 6. **Fixed mechanics, free identity.** The table below separates them.
+7. **A floor under everything.** The craft floor (`references/craft.md`) holds on every screen of every
+   identity: eight states per control, four per data region, no layout animation, the browser's own
+   surfaces themed. Above it the identity is free, but the tells of `references/identity.md` are refused
+   unless the identity spec keeps one on purpose.
 
 ## What is fixed and what each project decides
 
@@ -48,7 +53,10 @@ kept in both is changed in both.
 | Subject | File |
 |---|---|
 | Creating or changing an identity, the pilot, reverting, working with agents | [references/process.md](references/process.md) |
-| Concept, skeleton, colour meanings, type, budgets, components | [references/identity.md](references/identity.md) |
+| Concept, skeleton, colour meanings, type, budgets, components, the tells | [references/identity.md](references/identity.md) |
+| The floor every screen meets: states, fields, type finish, surfaces, layout, hardening | [references/craft.md](references/craft.md) |
+| Buttons, errors, empty states, confirmations, toasts, the generated voice | [references/copy.md](references/copy.md) |
+| Modes, looking in batches, the fresh-context reviewer, critique, audit scores | [references/review.md](references/review.md) |
 | Tokens, Tailwind v4 and the CSS traps already paid for | [references/tokens-and-css.md](references/tokens-and-css.md) |
 | Motion, sound, vibration | [references/motion.md](references/motion.md) |
 | WCAG 2.2 AA in a React SPA | [references/accessibility.md](references/accessibility.md) |
@@ -62,15 +70,18 @@ identity spec.
 
 ## How to use it
 
-**New screen in a project with an identity.** Read the project's latest identity spec and the most
-similar existing screen. Reuse the skeleton, shared states and tokens. Start at 390 px. Add the route to
-the e2e list. Run the project's frontend check.
+**New screen in a project with an identity.** Read the project's latest identity spec, the most
+similar existing screen and `references/craft.md`. Reuse the skeleton, shared states and tokens. Start at
+390 px. Draw every state, not only the full one. Add the route to the e2e list. Look at it rendered, at
+390 px and on the desktop, in both themes. Run the project's frontend check.
 
 **New identity or redesign.** Follow `references/process.md`: brief, concept, pilot screen, user verdict,
 then area by area. Do not start by restyling.
 
-**Review or audit.** Build a table *rule → met / missing / diverges* from the checklist below, with
-evidence (file, measurement). Show it before changing anything.
+**Review or audit.** Follow `references/review.md`: the five scores with P0 to P3 findings, or a table
+*rule → met / missing / diverges* from the checklist below, with evidence (file, measurement). Show it
+before changing anything. Floor fixes may go straight in; a tell the identity uses everywhere is the
+user's call on the pilot (`references/process.md`).
 
 ## Checklist
 
@@ -81,6 +92,19 @@ evidence (file, measurement). Show it before changing anything.
 - [ ] one solid main action per screen; the alarm colour has a written budget
 - [ ] colour never carries meaning alone: an icon, text or mark goes with it
 - [ ] a warning sits on the thing it is about, with its action; a list of warnings is only an index
+- [ ] no tell from `identity.md` unless the identity spec keeps it, with its reason
+
+**Craft floor**
+- [ ] every control has default, hover, focus, active, disabled, loading, error and success
+- [ ] every region that loads data draws loading, empty, error and full; empty states tell first use,
+      no results and filters apart
+- [ ] fields: constant border width, ring as `outline`, 16 px on the phone, label above, error by the field
+- [ ] headings balance, running text `pretty`, 45 to 75 characters a line, three weights at most
+- [ ] border or shadow per surface, one radius per level, z-index from a scale, dark elevation by lightness
+- [ ] `overflow-x: clip` on `html` and `body`, no `100vw` box, overlays escape their containers
+- [ ] selection, caret, `accent-color`, scrollbar and `color-scheme` themed
+- [ ] the screen survives long and empty values, a thousand rows, 200% zoom, every error status, a
+      double submit and an interrupted drag
 
 **Tokens and CSS**
 - [ ] colour only through tokens with a value in each theme; lint blocks raw colours elsewhere
@@ -91,8 +115,14 @@ evidence (file, measurement). Show it before changing anything.
 - [ ] grid tracks with `minmax(0, 1fr)`; container queries for parts placed in variable columns
 - [ ] `100dvh`, never `100vh`; every screen starts at 390 px
 
+**Copy**
+- [ ] buttons carry a verb; confirmations name the action; undo where the action can be undone
+- [ ] errors say what failed and what to do; no generic "algo deu errado" where the cause is known
+- [ ] a toast only for a failure or an effect the user cannot see
+
 **Motion**
 - [ ] durations and easings are tokens, mirrored in one TS file
+- [ ] no `transition: all`; the forbidden properties hold for transitions too
 - [ ] only `transform`, `opacity` and SVG stroke dashes animate; a test parses every `@keyframes`
 - [ ] `prefers-reduced-motion` gives an instant swap, including motion driven by JavaScript timers
 - [ ] nothing loops except loading; no motion blocks the next key
@@ -118,6 +148,7 @@ evidence (file, measurement). Show it before changing anything.
 - [ ] a whole-screen test for each screen with logic; a visual fix comes with a test or an e2e assertion
 - [ ] new route in the e2e list, new main path in a flow
 - [ ] removed design pieces leave with their components, CSS and motion
+- [ ] a new screen or redesign went through the fresh-context review before the user saw it
 
 ## When the user asks to change the standard
 

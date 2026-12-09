@@ -21,6 +21,11 @@
 | No accessibility violation | axe over every route, both themes | yes |
 | Text pairs have contrast | unit test over the theme blocks | yes |
 | Only cheap properties animate | a script parses `@keyframes` and allows a list | yes |
+| No `transition: all`, no transition of a layout property | a test over the CSS and the class strings (`craft-floor.test.ts`) | yes |
+| No box sized by `100vw`; `overflow-x: clip` on `html` and `body`, `hidden` nowhere | same test | yes |
+| No side stripe on a rounded box | same test, over class strings | yes |
+| Text fields at 16 px on the phone | same test, over the shared `Input` | yes |
+| Every control has its eight states, every data region its four | review on the running app (`review.md`) | no machine check |
 | Bundle under budget | CI script over `dist/` (`make orcamento`) | yes |
 | Focus moves on navigation | flow test | yes |
 | Screens do not regress visually | Playwright `toHaveScreenshot` for the skeletons | no, optional, see below |

@@ -6,7 +6,7 @@ project.
 | Skill | Covers |
 |---|---|
 | [`project-standard`](skills/project-standard/SKILL.md) | Python (FastAPI + uv) with a React frontend: modular monolith, lint and types, test pyramid, Docker, Coolify, Makefile, CI, system documentation, language rule |
-| [`frontend-standard`](skills/frontend-standard/SKILL.md) | React (Vite + TS + Tailwind v4 + TanStack) screens: visual identity, tokens, motion, accessibility, performance, CSS traps, and the lint and tests that guarantee them |
+| [`frontend-standard`](skills/frontend-standard/SKILL.md) | React (Vite + TS + Tailwind v4 + TanStack) screens: visual identity, tokens, the craft floor and the tells of generated UI, interface copy, motion, accessibility, performance, CSS traps, critique and audit, and the lint and tests that guarantee them |
 | [`test-speed`](skills/test-speed/SKILL.md) | Keeping the test suite and CI under 180 s: measure first, then cheap hashing in tests, pytest-xdist, Vitest threads, one e2e login, shards, parallel jobs, and the wall-clock gate |
 | [`mutation-testing`](skills/mutation-testing/SKILL.md) | How much behaviour the tests really pin down: mutmut on the functions a change touched, a minimum score per tier (80% rules, 65% heuristics), the tests it runs under 5 s, and cheap agents rewriting weak tests from the survivors |
 

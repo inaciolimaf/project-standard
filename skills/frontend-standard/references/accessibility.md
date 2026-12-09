@@ -36,6 +36,12 @@ indicator: Crivo's `--ring`, at 30% alpha, measured about 1.7:1.
 - **Decorative marks** are `aria-hidden`; a mark that means something has a name or text beside it.
 - **Zoom and reflow.** 200% zoom and 320 px width work without horizontal scrolling. The 390 px rule
   gets most of the way.
+- **Text fields at 16 px on the phone.** iOS Safari zooms the page into a focused field under 16 px, and
+  the person has to pinch back out.
+- **Disabled is three channels:** opacity, `cursor: not-allowed` and the native attribute. A disabled
+  control near the person's attention says why.
+- **The document:** `lang` on `<html>`, a `<title>` per route, a meta description; heading levels step one
+  at a time.
 
 ## Guarantees
 
