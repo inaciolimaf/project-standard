@@ -25,6 +25,9 @@
 | No box sized by `100vw`; `overflow-x: clip` on `html` and `body`, `hidden` nowhere | same test | yes |
 | No side stripe on a rounded box | same test, over class strings | yes |
 | Text fields at 16 px on the phone | same test, over the shared `Input` and every call site that passes a size | yes |
+| Every z-index from the layer scale | same test, over the class strings and inline styles | no (ResumeAI: yes) |
+| An irreversible action asks in the product's own dialog, never `window.confirm` or `alert` | same test, plus a screen test that cancels and one that confirms | no (ResumeAI: yes) |
+| A select is the native element underneath | same test, over the shared `Select` | no (ResumeAI: yes) |
 | No label in tracked capitals; stamps and seals listed with a reason | same test, over the CSS rules and class strings | yes |
 | No middle dot as a separator; data formats listed with a reason | same test, over the source | yes |
 | Every control has its eight states, every data region its four | review on the running app (`review.md`) | no machine check |
