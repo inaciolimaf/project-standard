@@ -24,7 +24,7 @@
 | No `transition: all`, no transition of a layout property | a test over the CSS and the class strings (`craft-floor.test.ts`) | yes |
 | No box sized by `100vw`; `overflow-x: clip` on `html` and `body`, `hidden` nowhere | same test | yes |
 | No side stripe on a rounded box | same test, over class strings | yes |
-| Text fields at 16 px on the phone | same test, over the shared `Input` | yes |
+| Text fields at 16 px on the phone | same test, over the shared `Input` and every call site that passes a size | yes |
 | No label in tracked capitals; stamps and seals listed with a reason | same test, over the CSS rules and class strings | yes |
 | No middle dot as a separator; data formats listed with a reason | same test, over the source | yes |
 | Every control has its eight states, every data region its four | review on the running app (`review.md`) | no machine check |
@@ -35,6 +35,10 @@
 ## Screen tests
 
 - Query priority follows Testing Library: role, label, text, and test ids only when nothing else fits.
+- Testing Library turns a no-break space in the page into a plain one before matching, so text with a
+  number and its unit ("2.5 s") is matched by a regex with `\s`, never `\u00a0`.
+- A source scan of JSX attributes runs to the next `<`, never the next `>`: an arrow function in a handler
+  (`onChange={(e) => …}`) writes a `>` and hides the `className` after it.
 - `renderScreen` mounts the real router with `createAppRouter`; `fakeApi` answers 404 naming the missing
   route.
 - With lazy routes, `renderScreen` waits for the router to go idle: returning when `main` exists, before

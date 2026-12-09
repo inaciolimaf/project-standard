@@ -14,7 +14,7 @@ Every interactive element has all of these. One missing means the control is not
 | State | Treatment |
 |---|---|
 | Default | the base style |
-| Hover | one signal only (a colour step, a 1 px lift or a border step), inside `@media (hover: hover)`; never on something that is not interactive |
+| Hover | one signal only (a colour step, a 1 px lift or a border step), inside `@media (hover: hover)` (Tailwind 4 does it; Tailwind 3 needs `future.hoverOnlyWhenSupported`); never on something that is not interactive |
 | Focus | the ring, at once (`:focus-visible`, `outline`, never a fade-in) |
 | Active | one step darker or a 1 px press |
 | Disabled | three channels together: reduced opacity, `cursor: not-allowed`, and the native `disabled` (or `aria-disabled` where it must stay focusable). Near the user's attention, it says why |
@@ -32,7 +32,10 @@ Every interactive element has all of these. One missing means the control is not
 - **The border never changes width.** State moves to colour, background or `outline`; a transparent
   outline at rest so the ring appears without a shift. The ring is an `outline`, never a border.
 - **16 px text on the phone** (`text-base`, smaller from `sm:` up). iOS Safari zooms the whole page into a
-  focused field set under 16 px. **test**
+  focused field set under 16 px. A size passed to the shared field at a call site replaces the base through
+  `tailwind-merge`, so it follows the same rule (`text-base sm:text-sm`, not `text-sm`); where lint allows
+  only type tokens, a `field` token holds the 16 px. **test**, over the shared field and every call site
+  (Inkstave's search fields sat at 13 px behind a correct `Input`)
 - A visible label above every field. A placeholder shows a format, never the instruction.
 - Helper and error share one line under the field, with `min-height: 1lh` reserved, so the error does not
   push the form down.
