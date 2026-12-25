@@ -13,8 +13,10 @@ Each screen is one instance of the product's own root component, not a page titl
   a tool and may look like one.
 - No card inside a card.
 
-Guarantee: `no-restricted-imports` for the generic pieces, and `expectOneDocument()` (or the project's
-equivalent) in each whole-screen test.
+Guarantee: `no-restricted-imports` for the generic pieces (the `skeleton` group of `project-standard`'s
+`lint-and-types.md`), `skeleton.test.ts` from `templates/tests/`, and `expectOneDocument()` (or the project's
+equivalent) in each whole-screen test. A reuse rule that *requires* `<Card>` in screens is the opposite of this
+one; `Card` is the class of a floating surface.
 
 ## Layers
 

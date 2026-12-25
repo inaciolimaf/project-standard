@@ -14,7 +14,19 @@ reason for this file.
 Reversals outside the specs tell the same story: the booklet header of spec 19 went back to the sidebar
 (`47ab822`) and the 16 px body of spec 20 went back to 15 px (`99de53d`). Both looked right on paper.
 
-## The steps
+## When this process is mandatory
+
+Before any screen is added or rearranged, in any project without an identity spec (SKILL.md, principle 9).
+These all count as having none:
+
+- a port of an earlier version ("keep the legacy look", "same look as the old page");
+- an identity written as one line inside another spec (faces and a palette are not an identity);
+- an identity spec without section 10, the answers to `ceiling.md`.
+
+The old look is kept as **evidence**: its palette, its faces and its one or two memorable pieces (a board, a
+clock) go into the brief, and the concept is built so that they make sense in it. Keeping a look is not a
+reason to skip the skeleton, the signature objects or the motion: the old page never had to hold six screens.
+
 
 1. **Brief.** Who uses it, for how long, in what state of mind, on which device. What the product must
    never feel like. Write what is wrong with the current screens using counts ("`PageHeader` in 25
@@ -57,11 +69,27 @@ Reversals outside the specs tell the same story: the booklet header of spec 19 w
   the craft floor this way and asked for the next step from it (spec 31).
 - A count of what changes, so they can tell a pilot from a rewrite.
 
+## When the build is delegated
+
+When the user hands the whole redesign to agents and is not there for the pilot, the steps stay the same and
+the verdicts move:
+
+- the brief, concept and identity spec are written by the main agent and committed first; the faces of the
+  existing product are kept (typefaces are the user's call, and they were already chosen);
+- the pilot's verdict is the fresh-context reviewer's (`review.md`), with a Crivo screenshot beside it; a
+  `rebuild` sends the pilot back before any other screen moves;
+- areas follow only after the pilot passes; each area passes the same review;
+- at the end the user gets the before-and-after page of `What to show the user` and the list of decisions they
+  may reverse (concept, signature objects, motion amount), each one a small commit so it can come back.
+
 ## Working with agents
 
 - Redesigns touch many files: split by area, disjoint files, worktrees, and the main agent owns the
   shared primitives and commits them before the agents start.
-- Each agent gets the identity spec, the pilot screen as the model and the screen's row of the table.
+- Each agent gets the identity spec, the pilot screen as the model, the screen's row of the table,
+  `craft.md` and `ceiling.md`. It runs the guard tests before it reports.
+- Cheaper models (Haiku) build screens well from a finished pilot and finished primitives; they do not invent
+  a skeleton. The main agent writes the spec, the primitives and the pilot itself.
 - An agent worktree has no `web/node_modules`. With a symlink the tests run, but Vite does not serve the
   `@fontsource` files, so type falls back to a system serif in its screenshots. Judge type in the main
   checkout.

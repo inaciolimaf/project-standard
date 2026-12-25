@@ -15,7 +15,10 @@ Code examples use Crivo's English names (from its `docs/glossary.md`). Crivo's M
 `AMBIENTE`...) are in Portuguese on purpose — see the operations rule below.
 
 **Frontend work also uses the `frontend-standard` skill.** The frontend items here are kept so this
-skill works alone. Where the two disagree on a frontend subject, `frontend-standard` wins.
+skill works alone. Where the two disagree on a frontend subject, `frontend-standard` wins. In particular,
+the **screen skeleton** is `frontend-standard`'s: a screen renders the project's own root component, never a
+stack of `<Card>`s, and a project without a visual identity spec builds one before its first screen
+(`frontend-standard`, `references/process.md`).
 
 ## Principles (they apply to everything below)
 
@@ -161,9 +164,12 @@ Files ready to copy: `templates/tools/function_size.py` (function and file size 
 - [ ] `web/src/modules/<domain>/` with a public `index.ts`; `routes/` only assembles screens
 - [ ] `max-lines-per-function` 100 and `max-lines` 300 in `src/`, reuse rules (hex color,
       `toLocaleString`, `shadow-card`, `keydown`), each with a single allowed file
+- [ ] `skeleton` import rule: `Card`/`PageHeader` blocked in `routes/` and `modules/` (floating surfaces and
+      the admin tool listed as exceptions); each screen renders the project's root skeleton
 - [ ] prettier (`printWidth` 110) + `eslint-config-prettier`; format check in CI
-- [ ] `<QueryView>`, `<Card>`, `Button` (`link`/`icon`), `formatting.ts`, `useShortcuts`,
+- [ ] `<QueryView>`, the skeleton primitives, `Button` (`link`/`icon`), `formatting.ts`, `useShortcuts`,
       `palettes.ts`; tokens with light/dark and `@custom-variant dark`
+- [ ] the guard tests of `frontend-standard`'s `templates/tests/` copied into `web/tests/`
 - [ ] router with `defaultErrorComponent` (the project's error screen, in the product's language,
       with "try again") and `defaultPendingComponent` (`<Loading>`); the screen tests use the same
       `createAppRouter`

@@ -10,6 +10,7 @@
 | A route reads its own params | `no-restricted-syntax` on `useParams({...})` | yes |
 | Effects list their dependencies | `react-hooks/exhaustive-deps` as an error | yes |
 | One root skeleton per screen | `no-restricted-imports` + `expectOneDocument()` | yes |
+| The ceiling exists: identity spec with section 10, skeleton with five primitives, no `Card` in screens, own icons, motion primitives and tokens, one stylesheet per area | `templates/tests/skeleton.test.ts` | partly (no spec section 10) |
 | API types not written by hand | generated file, CI fails on a diff | yes |
 | API errors readable | single `readProblem()`, client and screen tests | yes |
 | Every route opens | e2e over a list compared with the router | yes |
@@ -34,6 +35,14 @@
 | Bundle under budget | CI script over `dist/` (`make orcamento`) | yes |
 | Focus moves on navigation | flow test | yes |
 | Screens do not regress visually | Playwright `toHaveScreenshot` for the skeletons | no, optional, see below |
+
+## The templates
+
+`templates/tests/` holds these guards ready to copy, generalised from Crivo and ResumeAI: `css.ts` (the file
+readers), `craft-floor.test.ts` (transitions, `100vw`, overflow, side stripes, capitals, middle dots, 16 px
+fields, layer scale, own dialog, native select, browser surfaces), `keyframes.test.ts`, `focus-outline.test.ts`
+and `skeleton.test.ts`. Copy them; fill the lists marked `PROJECT`; fix what they find. A project that writes
+its own narrower versions (three cases in a `ui-guards.test.ts`) has not met these rows.
 
 ## Screen tests
 

@@ -30,7 +30,8 @@ look after the fixes; more rounds are a sign the first look was not complete.
 
 The thread that built a screen is its weakest critic. Before showing a redesign or a new screen to the
 user, run one review in fresh context: a subagent that gets the screenshots, the identity spec, the
-checklist of `SKILL.md` and the tells of `identity.md`, and not the conversation. It answers with one
+checklist of `SKILL.md`, the tells of `identity.md`, `ceiling.md` and one Crivo screenshot as the reference of
+the level (`crivo/prints/3-estrutura/depois/hoje-desktop.png`), and not the conversation. It answers with one
 word first (`ship`, `fix`, `rebuild`), then its findings. Fix what is real and say what was dismissed and
 why.
 
@@ -48,6 +49,10 @@ Score the screen from 1 to 5 on six axes; anything under 3 is revised before the
 | Execution | two or three loose details | passes the checklist first time |
 
 Name the weakest axis and the fix taken. Never invent a weakness to fill the line.
+
+**Specificity is a gate.** Under 3 the screen is a redesign, not a polish: go back to the skeleton and the
+signature objects (`ceiling.md`), not to the tells. A screen that fixed every tell and still scores 2 has no
+identity yet. An audit that only removes things (labels, bars, tiles) never raises this score.
 
 **Cognitive load.** At any decision point, count what the person must hold at once: four is comfortable,
 five to seven needs grouping or disclosure, eight or more gets skipped or misclicked. One main action,

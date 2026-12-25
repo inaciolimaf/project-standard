@@ -6,6 +6,7 @@ Where Crivo does not meet this standard yet. When one is resolved, delete it.
 |---|---|---|---|
 | 1 | No field metrics | Crivo collects no LCP, INP or CLS from real users; it needs a route to receive them | `web-vitals` plus that route |
 | 2 | Drawn states not checked as a matrix | no screen test walks loading, empty, error and full for every region, nor hover, disabled and loading for every control | a review pass per area with `review.md`, then a test where a state is missing |
+| 4 | No section 10 and no `skeleton.test.ts` | Crivo's identity lives across specs 13 and 18–21; no single spec answers the thirteen items of `ceiling.md`, and nothing checks that the skeleton, icons, motion primitives and area sheets stay | a short spec that answers section 10 by pointing at what exists, and the template test copied |
 | 3 | Three guards ResumeAI has and Crivo does not | no test that every z-index comes from a layer scale, that no `window.confirm`/`alert` is left, nor that the shared select is native (ResumeAI SPEC-06, `frontend/tests/design/craft-floor.test.ts`) | port those three cases to `web/tests/craft-floor.test.ts`, fixing what they find |
 
 The craft floor was applied to Crivo on 2026-12-09 (`web/tests/craft-floor.test.ts`): progress bars grow

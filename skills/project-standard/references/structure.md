@@ -178,7 +178,12 @@ web/src/
 │       ├── lib.ts        the domain's pure functions
 │       └── index.ts      the module's public interface
 ├── components/     only what several modules share
-│   └── ui/         primitives: Card, Button, Modal, Drawer, Input, Tabs, SidePanel, TreeNode...
+│   ├── <skeleton>/ the screen's root and its primitives (Crivo: document/ with Document, Field, Rule...);
+│   │               every route renders exactly one root (frontend-standard, identity.md)
+│   ├── icons/      the product's own icon set
+│   ├── motion/     the motion primitives of the identity
+│   └── ui/         controls and floating surfaces: Button, Field, Modal, Drawer, Tabs, TreeNode, and Card
+│                   only as the class of a floating surface (never a screen's box)
 └── lib/            cross-cutting: formatting.ts (the only place that formats numbers/dates),
                     shortcuts.ts (the only one that listens to the keyboard), palettes.ts (the only
                     one with fixed content colors), storage, theme, url-filter
@@ -189,6 +194,7 @@ web/src/
 | `src/router.tsx` | the route list and `createAppRouter(queryClient, history?)`: 404 at the root, `defaultErrorComponent` and `defaultPendingComponent` (see `lint-and-types.md`, "The router's error and loading screens") |
 | `src/api/client.ts` | single `fetch`, single `readProblem()` for errors, `BASE = "/api/v1"` |
 | `src/api/types.ts` | **generated** from `openapi.json` (do not edit, out of lint) |
+| `src/styles/<area>.css` | one stylesheet per area, imported by `styles.css` (frontend-standard, `ceiling.md`) |
 | `src/styles.css` | color tokens with light and dark values (`:root[data-theme=...]`) + `@theme inline`; `@custom-variant dark` so `dark:` follows the app's theme, not the system's |
 | `tests/` | Vitest (`*.test.ts(x)`), `setup.ts`, `helpers/` (`screen.tsx` with `renderScreen`/`fakeApi`, `data*.ts`) |
 | `e2e/` | Playwright (`routes.spec.ts`, `mobile.spec.ts`, `flows/*.spec.ts`, `helpers.ts`) |

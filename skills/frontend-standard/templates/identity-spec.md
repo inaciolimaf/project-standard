@@ -44,3 +44,24 @@ The pilot screen, then the areas, one commit each.
 ## 9. Guarantees
 
 Each rule above, with its lint or test.
+
+## 10. Signature (the ceiling)
+
+How this identity answers each deliverable of `references/ceiling.md`. One line each; "none, because …" only
+with a reason the user would accept.
+
+| # | Deliverable | This product |
+|---|---|---|
+| 1 | Concept | |
+| 2 | Skeleton (root + primitives) | |
+| 3 | Dominant element, per screen | |
+| 4 | Two layers of text | |
+| 5 | Signature objects (3–5, each with its meaning) | |
+| 6 | Motion material and its primitives | |
+| 7 | Own icons | |
+| 8 | Navigation | |
+| 9 | Rows | |
+| 10 | Foot | |
+| 11 | Type sizes and where the display face goes | |
+| 12 | Area stylesheets | |
+| 13 | Long tasks as steps | |

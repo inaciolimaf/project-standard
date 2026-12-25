@@ -1,6 +1,6 @@
 ---
 name: frontend-standard
-description: Inácio's frontend standard for React (Vite + TS + Tailwind v4 + TanStack) products: how to give a product its own visual identity and keep it, design tokens, typography, colour with fixed meanings, screen skeleton, the craft floor every screen meets (control and data states, fields, type finish, hardening), the tells of generated UI, interface copy, motion, accessibility (WCAG 2.2 AA), performance budgets, CSS traps, how to critique and audit a screen, and the lint and tests that guarantee each rule. Use when creating or redesigning screens, critiquing, auditing or polishing a frontend, defining or changing a visual identity, adding a new screen or component to a project that follows this standard, reviewing frontend quality, or when the user says "padrão de front", "aplica o padrão de front", "deixa com a cara do crivo", "melhora o visual". Works with project-standard, which owns the repository, CI and backend.
+description: Inácio's frontend standard for React (Vite + TS + Tailwind v4 + TanStack) products: how to give a product its own visual identity and keep it, design tokens, typography, colour with fixed meanings, screen skeleton, the craft floor every screen meets (control and data states, fields, type finish, hardening), the ceiling above it (skeleton, dominant element, signature objects, motion material, own icons), ready-to-copy guard tests, the tells of generated UI, interface copy, motion, accessibility (WCAG 2.2 AA), performance budgets, CSS traps, how to critique and audit a screen, and the lint and tests that guarantee each rule. Use when creating or redesigning screens, critiquing, auditing or polishing a frontend, defining or changing a visual identity, adding a new screen or component to a project that follows this standard, reviewing frontend quality, or when the user says "padrão de front", "aplica o padrão de front", "deixa com a cara do crivo", "melhora o visual". Works with project-standard, which owns the repository, CI and backend.
 ---
 
 # Frontend standard
@@ -34,6 +34,14 @@ kept in both is changed in both.
    identity: eight states per control, four per data region, no layout animation, the browser's own
    surfaces themed. Above it the identity is free, but the tells of `references/identity.md` are refused
    unless the identity spec keeps one on purpose.
+8. **A ceiling over the floor.** The floor makes a screen correct, not specific. Every identity produces the
+   thirteen deliverables of `references/ceiling.md` in its own material: a skeleton, one dominant element per
+   screen, two layers of text, signature objects, a motion material, own icons, designed rows and the rest.
+   Removing tells is not a design: a screen with no tells and no ceiling is still generic.
+9. **No identity spec, no screen.** A project without an identity spec stops before its first screen change
+   and runs `references/process.md`. A port of an old page, a spec that says "keep the current look" and an
+   identity described in one line all count as having none: the old look is evidence for the brief, not a
+   spec.
 
 ## What is fixed and what each project decides
 
@@ -55,6 +63,7 @@ kept in both is changed in both.
 | Creating or changing an identity, the pilot, reverting, working with agents | [references/process.md](references/process.md) |
 | Concept, skeleton, colour meanings, type, budgets, components, the tells | [references/identity.md](references/identity.md) |
 | The floor every screen meets: states, fields, type finish, surfaces, layout, hardening | [references/craft.md](references/craft.md) |
+| The ceiling: the thirteen deliverables above the floor, and the smells of a missing identity | [references/ceiling.md](references/ceiling.md) |
 | Buttons, errors, empty states, confirmations, toasts, the generated voice | [references/copy.md](references/copy.md) |
 | Modes, looking in batches, the fresh-context reviewer, critique, audit scores | [references/review.md](references/review.md) |
 | Tokens, Tailwind v4 and the CSS traps already paid for | [references/tokens-and-css.md](references/tokens-and-css.md) |
@@ -65,18 +74,28 @@ kept in both is changed in both.
 | What Crivo itself does not meet yet | [references/gaps.md](references/gaps.md) |
 | Where the recommendations came from, and how solid they are | [references/sources.md](references/sources.md) |
 
-Ready to copy: [templates/identity-spec.md](templates/identity-spec.md), the skeleton of a project's
-identity spec.
+Ready to copy:
+- [templates/identity-spec.md](templates/identity-spec.md), the skeleton of a project's identity spec;
+- [templates/tests/](templates/tests/), the guard tests, copied into `web/tests/` in the commit that builds the
+  primitives: `css.ts` (the helper, to `tests/helpers/`), `craft-floor.test.ts`, `keyframes.test.ts`,
+  `focus-outline.test.ts` and `skeleton.test.ts`. Each has a few lists marked `PROJECT` to fill; nothing else
+  changes. Do not describe these tests in a spec and rewrite them: copy them.
 
 ## How to use it
+
+**First, always: is there an identity spec?** Look in `specs/` for a visual identity spec with the sections of
+`templates/identity-spec.md`, section 10 included. If there is none (principle 9), the task becomes "new
+identity" below, whatever was asked, and the user is told so in one line. A small fix to one control may go in
+first; nothing that adds or rearranges a screen does.
 
 **New screen in a project with an identity.** Read the project's latest identity spec, the most
 similar existing screen and `references/craft.md`. Reuse the skeleton, shared states and tokens. Start at
 390 px. Draw every state, not only the full one. Add the route to the e2e list. Look at it rendered, at
 390 px and on the desktop, in both themes. Run the project's frontend check.
 
-**New identity or redesign.** Follow `references/process.md`: brief, concept, pilot screen, user verdict,
-then area by area. Do not start by restyling.
+**New identity or redesign.** Follow `references/process.md`: brief, concept, identity spec answering the
+thirteen items of `references/ceiling.md`, primitives and the guard tests from `templates/tests/`, pilot screen,
+verdict, then area by area. Do not start by restyling, and do not start by fixing tells.
 
 **Review or audit.** Follow `references/review.md`: the five scores with P0 to P3 findings, or a table
 *rule → met / missing / diverges* from the checklist below, with evidence (file, measurement). Show it
@@ -93,6 +112,17 @@ user's call on the pilot (`references/process.md`).
 - [ ] colour never carries meaning alone: an icon, text or mark goes with it
 - [ ] a warning sits on the thing it is about, with its action; a list of warnings is only an index
 - [ ] no tell from `identity.md` unless the identity spec keeps it, with its reason
+
+**Ceiling** (`references/ceiling.md`)
+- [ ] the identity spec answers the thirteen deliverables in its section 10
+- [ ] a root skeleton with five to seven primitives; `Card`/`PageHeader` blocked in screens by lint
+- [ ] one dominant element per screen, with its meaning beside it and the main action under it
+- [ ] the user's values set apart from the printed labels (two layers of text)
+- [ ] three to five signature objects, each showing data
+- [ ] a motion material with three or more primitives and `--motion-*` tokens
+- [ ] own icon set; navigation grouped, with states, at most 56 px tall on the phone
+- [ ] one stylesheet per area; no screen with more than seven controls open at once
+- [ ] `skeleton.test.ts`, `craft-floor.test.ts`, `keyframes.test.ts`, `focus-outline.test.ts` copied and green
 
 **Craft floor**
 - [ ] every control has default, hover, focus, active, disabled, loading, error and success
@@ -148,7 +178,8 @@ user's call on the pilot (`references/process.md`).
 - [ ] a whole-screen test for each screen with logic; a visual fix comes with a test or an e2e assertion
 - [ ] new route in the e2e list, new main path in a flow
 - [ ] removed design pieces leave with their components, CSS and motion
-- [ ] a new screen or redesign went through the fresh-context review before the user saw it
+- [ ] a new screen or redesign went through the fresh-context review before the user saw it, with a Specificity
+      score of 3 or more against a Crivo screenshot
 
 ## When the user asks to change the standard
 

@@ -216,6 +216,8 @@ export default tseslint.config(
   { files: ["src/components/ui/Card.tsx"], rules: { "no-restricted-syntax": syntax("sheet") } },
   { files: ["src/lib/shortcuts.ts"], rules: { "no-restricted-syntax": syntax("keyboard") } },
   { files: ["src/lib/palettes.ts"], rules: { "no-restricted-syntax": syntax("color") } },
+  // the screen skeleton: routes and modules never build a screen out of the generic card (below)
+  { files: ["src/routes/**", "src/modules/**"], rules: { "no-restricted-imports": restricted(OUTSIDE_MODULES, SKELETON) } },
   prettier,   // last: turns off style rules that conflict with prettier
 );
 ```
@@ -254,16 +256,36 @@ has a single allowed file, the one that implements the thing:
 |---|---|---|---|---|
 | `color` | a literal or template with `#rgb`/`#rrggbb`/`#rrggbbaa` | a token from `src/styles.css` (`text-error`, `bg-veil`) | `src/lib/palettes.ts` (**content** colors: skin, hair, confetti) | a fixed color does not follow the dark theme |
 | `number` | `x.toLocaleString(...)` | `formatNumber`, `formatPercent`, `formatDateTime` | `src/lib/formatting.ts` | numbers/percentages formatted in several ways ("52.0%", "52%", "52,0%") |
-| `sheet` | a string with `shadow-card` | `<Card>` or `SHEET_CLASS` | `src/components/ui/Card.tsx` | the card's class was copied in 27 files |
+| `sheet` | a string with `shadow-card` | `<Card>` or `SHEET_CLASS`, **only on a floating surface** (modal, drawer, menu) or the admin tool | `src/components/ui/Card.tsx` | the card's class was copied in 27 files |
 | `keyboard` | `addEventListener("keydown", ...)` | `useShortcuts(map, active)` | `src/lib/shortcuts.ts` | a hand-made shortcut does not ignore text fields and asks for a dependency `eslint-disable` |
 
 A frontend bug or duplication that repeats becomes a `no-restricted-syntax` rule with a message
 that says what to use instead and, when there is one, cites the spec.
 
+### The screen skeleton (`no-restricted-imports`)
+
+The `sheet` rule stops the card's class being copied; it does not make `<Card>` the way to build a screen.
+A screen is one instance of the project's own root component (`frontend-standard`, `identity.md`), so the
+generic pieces are blocked where screens are built:
+
+```js
+const SKELETON = [{
+  group: ["**/components/ui", "**/components/ui/index"],
+  importNames: ["Card", "CardHeader", "CardBody", "PageHeader", "SHEET_CLASS"],
+  message: "A screen is one <Root> from `src/components/<skeleton>`, not cards and a page header (identity spec).",
+}];
+```
+
+It joins the module-boundary groups in one composed `no-restricted-imports` per file group (flat config keeps
+only the last matching one). The admin tool, the login and floating surfaces that build on `Modal`/`Drawer`
+are listed as exceptions with a comment. Without this rule the reuse rule above reads as "use `<Card>`
+everywhere", and a project copied from this file ends as a stack of boxes (the Ensaio, December 2026).
+
 ### Components and helpers that exist so nothing is duplicated
 
-Every project with a frontend has, in `src/components/ui/` and `src/components/States.tsx`:
-`<Card>`/`CardHeader`/`CardBody`/`Section`, `<Button>` (action variants + `link` for a text
+Every project with a frontend has, in `src/components/<skeleton>/`, the screen's root and its primitives
+(`frontend-standard` decides what they are), and in `src/components/ui/` and `src/components/States.tsx`:
+`<Card>`/`CardHeader`/`CardBody` for floating surfaces only, `<Button>` (action variants + `link` for a text
 button + size `icon` for an icon-only button, which requires `aria-label`), `<QueryView
 query={q}>{(data) => ...}</QueryView>` (loading, error with "try again" and data — no repeated
 `isPending ? ... : isError ? ...` ternary), `<Loading>`, `<Empty>`, `<ErrorState>`, `<Modal>`,
