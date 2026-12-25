@@ -57,7 +57,10 @@ describe("ceiling", () => {
 
   it("gives every module with a screen its own stylesheet", () => {
     const modules = readdirSync(join(SRC, "modules"));
-    const sheets = cssFiles().map((f) => f.name);
+    // A sheet counts once it holds a rule: a file with only a comment is a promise, not a design.
+    const sheets = cssFiles()
+      .filter((f) => /\{/.test(f.css))
+      .map((f) => f.name);
     const missing = modules.filter((m) => !NO_SCREEN[m]).filter((m) => !sheets.some((s) => s === `styles/${m}.css` || s.startsWith(`styles/${m}/`)));
     expect(missing).toEqual([]);
   });
